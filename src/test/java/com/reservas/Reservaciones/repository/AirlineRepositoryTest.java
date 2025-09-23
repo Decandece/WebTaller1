@@ -21,6 +21,7 @@ class AirlineRepositoryTest extends BaseRepositoryTest {
     @Autowired
     private AirlineRepository airlineRepository;
 
+    // Variables para datos de prueba
     private Airline avianca;
     private Airline latam;
 
@@ -75,4 +76,3 @@ class AirlineRepositoryTest extends BaseRepositoryTest {
         assertThat(result).isEmpty();
     }
 }
-

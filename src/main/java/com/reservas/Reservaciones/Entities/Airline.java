@@ -3,6 +3,7 @@ package com.reservas.Reservaciones.Entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -24,5 +25,13 @@ public class Airline {
 
     @OneToMany(mappedBy = "airline")
     private List<Flight> flights;
+
+    public void addFlight(Flight flight) {
+        if (this.flights == null) {
+            this.flights = new ArrayList<>();
+        }
+        this.flights.add(flight);
+        flight.setAirline(this);
+    }
 
 }

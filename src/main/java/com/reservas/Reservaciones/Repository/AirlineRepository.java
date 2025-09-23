@@ -12,4 +12,6 @@ public interface AirlineRepository extends JpaRepository<Airline, Long> {
     // Recupera una aerolínea por su código IATA (p. ej., "AV")
     Optional<Airline> findByCode(String code);
 
+
+
 }
