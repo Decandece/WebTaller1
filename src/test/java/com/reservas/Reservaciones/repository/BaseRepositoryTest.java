@@ -8,13 +8,9 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-/**
- * Clase base para pruebas de integración de repositorios.
- * Configura PostgreSQL en contenedor efímero para pruebas aisladas.
- */
 @DataJpaTest
 @Testcontainers
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE) //No reemplazar la configuración de la base de datos
 @ActiveProfiles("test")
 public abstract class BaseRepositoryTest {
 
