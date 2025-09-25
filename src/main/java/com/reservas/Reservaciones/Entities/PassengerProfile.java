@@ -13,7 +13,7 @@ import lombok.*;
 public class PassengerProfile {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
     private String phone;
     private String countryCode;

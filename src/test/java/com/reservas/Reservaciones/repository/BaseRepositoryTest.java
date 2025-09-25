@@ -22,4 +22,5 @@ public abstract class BaseRepositoryTest {
             .withPassword("test");
 
     // Los tests heredan automáticamente esta configuración
+    
 }

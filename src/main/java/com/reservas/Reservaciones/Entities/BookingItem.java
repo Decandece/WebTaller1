@@ -1,6 +1,5 @@
 package com.reservas.Reservaciones.Entities;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -22,14 +21,14 @@ public class BookingItem {
     @Enumerated(EnumType.STRING)
     private Cabin cabin;
 
-    private BigDecimal price ;
-    private Integer segmentOrder ;
+    private BigDecimal price;
+    private Integer segmentOrder;
 
     @ManyToOne
-    @JoinColumn(name = "booking_id", referencedColumnName = "id")
-    private Booking booking ;
+    @JoinColumn(name = "booking_id", referencedColumnName = "id", nullable = false)
+    private Booking booking;
 
     @ManyToOne
-    @JoinColumn(name = "flight_id", referencedColumnName = "id")
+    @JoinColumn(name = "flight_id", referencedColumnName = "id", nullable = false)
     private Flight flight;
 }

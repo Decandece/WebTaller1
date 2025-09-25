@@ -22,7 +22,7 @@ public class Booking {
     private OffsetDateTime createdAt;
 
     @ManyToOne
-    @JoinColumn(name = "passenger_id", referencedColumnName = "id")
+    @JoinColumn(name = "passenger_id", referencedColumnName = "id", nullable = false)
     private Passenger passenger;
 
     @OneToMany(mappedBy = "booking")

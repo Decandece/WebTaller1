@@ -24,15 +24,15 @@ public class Flight {
     private OffsetDateTime arrivalTime;
 
     @ManyToOne
-    @JoinColumn(name = "airline_id", referencedColumnName = "id")
+    @JoinColumn(name = "airline_id", referencedColumnName = "id", nullable = false)
     private Airline airline;
 
     @ManyToOne
-    @JoinColumn(name = "origin_airport_id", referencedColumnName = "id")
+    @JoinColumn(name = "origin_airport_id", referencedColumnName = "id", nullable = false)
     private Airport origin;
 
     @ManyToOne
-    @JoinColumn(name = "destination_airport_id", referencedColumnName = "id")
+    @JoinColumn(name = "destination_airport_id", referencedColumnName = "id", nullable = false)
     private Airport destination;
 
     @ManyToMany

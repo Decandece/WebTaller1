@@ -23,7 +23,7 @@ public class Passenger {
     private String email;
 
     @OneToOne
-    @JoinColumn(name = "profile_id", referencedColumnName = "id")
+    @JoinColumn(name = "profile_id", referencedColumnName = "id", nullable = false)
     private PassengerProfile profile;
 
     @OneToMany(mappedBy = "passenger")
