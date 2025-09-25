@@ -14,8 +14,8 @@ public class FlightDto {
                         Long airlineId,
                         Long originAirportId,
                         Long destinationAirportId,
-                        Set<Long> tagIds
-        ) implements Serializable {}
+                        Set<Long> tagIds) implements Serializable {
+        }
 
         // DTO para actualizar vuelo
         public record FlightUpdateRequest(
