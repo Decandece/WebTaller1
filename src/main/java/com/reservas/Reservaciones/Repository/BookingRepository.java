@@ -27,4 +27,5 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             WHERE b.id = :id
             """)
     Optional<Booking> findByIdWithAllAssociations(@Param("id") Long id);
+
 }

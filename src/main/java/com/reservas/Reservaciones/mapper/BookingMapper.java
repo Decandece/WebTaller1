@@ -54,4 +54,14 @@ public class BookingMapper {
                 total);
     }
 
+    // Para actualizar entidad existente
+    public void updateEntity(Booking entity, BookingDto.BookingUpdateRequest dto) {
+        if (entity == null || dto == null)
+            return;
+
+        // Nota: La actualización de items se maneja en el Service
+        // porque requiere validaciones de vuelos y cálculo de precios
+        // El BookingService debe limpiar items existentes y crear nuevos
+    }
+
 }

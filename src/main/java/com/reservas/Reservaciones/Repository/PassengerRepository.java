@@ -14,6 +14,7 @@ public interface PassengerRepository extends JpaRepository<Passenger, Long> {
     // Busca un pasajero por email, ignorando mayúsculas/minúsculas
     Optional<Passenger> findByEmailIgnoreCase(String email);
 
+
     // Buscar pasajero por correo con su perfil incluido (sin mayúsculas/minúsculas)
     @Query("""
             SELECT p FROM Passenger p
