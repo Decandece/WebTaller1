@@ -2,51 +2,33 @@ package com.reservas.Reservaciones.mapper;
 
 import com.reservas.Reservaciones.Dto.BookingItemDto;
 import com.reservas.Reservaciones.Entities.BookingItem;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Component
-public class BookingItemMapper {
 
-    private final FlightMapper flightMapper;
+@Mapper(
+    componentModel = "spring",
+    uses = {FlightMapper.class},
+    nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
+)
+public interface BookingItemMapper {
 
-    public BookingItemMapper(FlightMapper flightMapper) {
-        this.flightMapper = flightMapper;
-    }
 
-    // DTO → Entity (para crear)
-    public BookingItem toEntity(BookingItemDto.BookingItemCreateRequest dto) {
-        if (dto == null)
-            return null;
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "booking", ignore = true)
+    @Mapping(target = "flight", ignore = true)
+    @Mapping(target = "price", ignore = true)
+    BookingItem toEntity(BookingItemDto.BookingItemCreateRequest dto);
 
-        return BookingItem.builder()
-                .cabin(dto.cabin())
-                .segmentOrder(dto.segmentOrder())
-                // price se calcula en el service según flight y cabin
-                // booking y flight se setean en el service
-                .build();
-    }
 
-    // Entity → DTO (respuesta)
-    public BookingItemDto.BookingItemResponse toResponse(BookingItem entity) {
-        if (entity == null)
-            return null;
+    @Mapping(target = "flight", source = "flight")
+    BookingItemDto.BookingItemResponse toResponse(BookingItem entity);
 
-        return new BookingItemDto.BookingItemResponse(
-                entity.getId(),
-                entity.getCabin(),
-                entity.getPrice(),
-                entity.getSegmentOrder(),
-                flightMapper.toSummaryResponse(entity.getFlight()));
-    }
 
-    // Para actualizar entidad existente
-    public void updateEntity(BookingItem entity, BookingItemDto.BookingItemUpdateRequest dto) {
-        if (entity == null || dto == null)
-            return;
-
-        entity.setCabin(dto.cabin());
-        entity.setPrice(dto.price());
-        entity.setSegmentOrder(dto.segmentOrder());
-        // No actualizamos booking ni flight ya que no deben cambiar
-    }
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "booking", ignore = true)
+    @Mapping(target = "flight", ignore = true)
+    void updateEntity(@MappingTarget BookingItem entity, BookingItemDto.BookingItemUpdateRequest dto);
 }

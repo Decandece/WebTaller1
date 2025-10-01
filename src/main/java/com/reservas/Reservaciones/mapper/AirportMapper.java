@@ -2,42 +2,29 @@ package com.reservas.Reservaciones.mapper;
 
 import com.reservas.Reservaciones.Dto.AirportDto;
 import com.reservas.Reservaciones.Entities.Airport;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Component
-public class AirportMapper {
 
-    // DTO → Entity (para crear)
-    public Airport toEntity(AirportDto.AirportCreateRequest dto) {
-        if (dto == null)
-            return null;
+@Mapper(
+    componentModel = "spring",
+    nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
+)
+public interface AirportMapper {
 
-        return Airport.builder()
-                .code(dto.code())
-                .name(dto.name())
-                .city(dto.city())
-                .build();
-    }
 
-    // Entity → DTO (respuesta)
-    public AirportDto.AirportResponse toResponse(Airport entity) {
-        if (entity == null)
-            return null;
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "departingFlights", ignore = true)
+    @Mapping(target = "arrivingFlights", ignore = true)
+    Airport toEntity(AirportDto.AirportCreateRequest dto);
 
-        return new AirportDto.AirportResponse(
-                entity.getId(),
-                entity.getCode(),
-                entity.getName(),
-                entity.getCity());
-    }
 
-    // Para actualizar entidad existente
-    public void updateEntity(Airport entity, AirportDto.AirportUpdateRequest dto) {
-        if (entity == null || dto == null)
-            return;
+    AirportDto.AirportResponse toResponse(Airport entity);
 
-        entity.setCode(dto.code());
-        entity.setName(dto.name());
-        entity.setCity(dto.city());
-    }
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "departingFlights", ignore = true)
+    @Mapping(target = "arrivingFlights", ignore = true)
+    void updateEntity(@MappingTarget Airport entity, AirportDto.AirportUpdateRequest dto);
 }

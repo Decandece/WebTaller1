@@ -2,49 +2,30 @@ package com.reservas.Reservaciones.mapper;
 
 import com.reservas.Reservaciones.Dto.SeatInventoryDto;
 import com.reservas.Reservaciones.Entities.SeatInventory;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Component
-public class SeatInventoryMapper {
 
-    private final FlightMapper flightMapper;
+@Mapper(
+    componentModel = "spring",
+    uses = {FlightMapper.class},
+    nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
+)
+public interface SeatInventoryMapper {
 
-    public SeatInventoryMapper(FlightMapper flightMapper) {
-        this.flightMapper = flightMapper;
-    }
 
-    // DTO → Entity (para crear)
-    public SeatInventory toEntity(SeatInventoryDto.SeatInventoryCreateRequest dto) {
-        if (dto == null)
-            return null;
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flight", ignore = true)
+    SeatInventory toEntity(SeatInventoryDto.SeatInventoryCreateRequest dto);
 
-        return SeatInventory.builder()
-                .cabin(dto.cabin())
-                .totalSeats(dto.totalSeats())
-                .availableSeats(dto.availableSeats())
-                .build();
-    }
 
-    // Entity → DTO (respuesta)
-    public SeatInventoryDto.SeatInventoryResponse toResponse(SeatInventory entity) {
-        if (entity == null)
-            return null;
+    @Mapping(target = "flight", source = "flight")
+    SeatInventoryDto.SeatInventoryResponse toResponse(SeatInventory entity);
 
-        return new SeatInventoryDto.SeatInventoryResponse(
-                entity.getId(),
-                entity.getCabin(),
-                entity.getTotalSeats(),
-                entity.getAvailableSeats(),
-                flightMapper.toSummaryResponse(entity.getFlight()));
-    }
 
-    // Para actualizar entidad existente
-    public void updateEntity(SeatInventory entity, SeatInventoryDto.SeatInventoryUpdateRequest dto) {
-        if (entity == null || dto == null)
-            return;
-
-        entity.setCabin(dto.cabin());
-        entity.setTotalSeats(dto.totalSeats());
-        entity.setAvailableSeats(dto.availableSeats());
-    }
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flight", ignore = true)
+    void updateEntity(@MappingTarget SeatInventory entity, SeatInventoryDto.SeatInventoryUpdateRequest dto);
 }

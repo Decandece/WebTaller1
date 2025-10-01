@@ -2,39 +2,27 @@ package com.reservas.Reservaciones.mapper;
 
 import com.reservas.Reservaciones.Dto.AirlineDto;
 import com.reservas.Reservaciones.Entities.Airline;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Component
-public class AirlineMapper {
+@Mapper(
+    componentModel = "spring",
+    nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
+)
+public interface AirlineMapper {
 
-    // DTO → Entity (para crear)
-    public Airline toEntity(AirlineDto.AirlineCreateRequest dto) {
-        if (dto == null)
-            return null;
 
-        return Airline.builder()
-                .code(dto.code())
-                .name(dto.name())
-                .build();
-    }
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flights", ignore = true)
+    Airline toEntity(AirlineDto.AirlineCreateRequest dto);
 
-    // Entity → DTO (respuesta)
-    public AirlineDto.AirlineResponse toResponse(Airline entity) {
-        if (entity == null)
-            return null;
 
-        return new AirlineDto.AirlineResponse(
-                entity.getId(),
-                entity.getCode(),
-                entity.getName());
-    }
+    AirlineDto.AirlineResponse toResponse(Airline entity);
 
-    // Para actualizar entidad existente
-    public void updateEntity(Airline entity, AirlineDto.AirlineUpdateRequest dto) {
-        if (entity == null || dto == null)
-            return;
 
-        entity.setCode(dto.code());
-        entity.setName(dto.name());
-    }
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flights", ignore = true)
+    void updateEntity(@MappingTarget Airline entity, AirlineDto.AirlineUpdateRequest dto);
 }

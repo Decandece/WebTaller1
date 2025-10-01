@@ -2,39 +2,28 @@ package com.reservas.Reservaciones.mapper;
 
 import com.reservas.Reservaciones.Dto.PassengerProfileDto;
 import com.reservas.Reservaciones.Entities.PassengerProfile;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Component
-public class PassengerProfileMapper {
 
-    // DTO → Entity (para crear)
-    public PassengerProfile toEntity(PassengerProfileDto.PassengerProfileCreateRequest dto) {
-        if (dto == null)
-            return null;
+@Mapper(
+    componentModel = "spring",
+    nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE
+)
+public interface PassengerProfileMapper {
 
-        return PassengerProfile.builder()
-                .phone(dto.phone())
-                .countryCode(dto.countryCode())
-                .build();
-    }
 
-    // Entity → DTO (respuesta)
-    public PassengerProfileDto.PassengerProfileResponse toResponse(PassengerProfile entity) {
-        if (entity == null)
-            return null;
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "passenger", ignore = true)
+    PassengerProfile toEntity(PassengerProfileDto.PassengerProfileCreateRequest dto);
 
-        return new PassengerProfileDto.PassengerProfileResponse(
-                entity.getId(),
-                entity.getPhone(),
-                entity.getCountryCode());
-    }
 
-    // Para actualizar entidad existente
-    public void updateEntity(PassengerProfile entity, PassengerProfileDto.PassengerProfileUpdateRequest dto) {
-        if (entity == null || dto == null)
-            return;
+    PassengerProfileDto.PassengerProfileResponse toResponse(PassengerProfile entity);
 
-        entity.setPhone(dto.phone());
-        entity.setCountryCode(dto.countryCode());
-    }
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "passenger", ignore = true)
+    void updateEntity(@MappingTarget PassengerProfile entity, PassengerProfileDto.PassengerProfileUpdateRequest dto);
 }
