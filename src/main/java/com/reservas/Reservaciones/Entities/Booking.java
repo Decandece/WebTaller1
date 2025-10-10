@@ -25,7 +25,7 @@ public class Booking {
     @JoinColumn(name = "passenger_id", referencedColumnName = "id", nullable = false)
     private Passenger passenger;
 
-    @OneToMany(mappedBy = "booking")
+    @OneToMany(mappedBy = "booking", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BookingItem> items;
 
     public void addItem(BookingItem item) {

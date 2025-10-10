@@ -22,7 +22,7 @@ public class Passenger {
 
     private String email;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "profile_id", referencedColumnName = "id", nullable = false)
     private PassengerProfile profile;
 
